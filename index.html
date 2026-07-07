@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Showroom</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+            font-size: 3em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: 3px solid #ffd700;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(30, 60, 114, 0.8);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        
+        .nav-below {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .nav-below a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            background: rgba(30, 60, 114, 0.8);
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .nav-below a:hover {
+            background: rgba(30, 60, 114, 1);
+            transform: translateY(-2px);
+            color: #ffd700;
+        }
+        
+        .description {
+            text-align: center;
+            color: #ffffff;
+            font-size: 1.4em;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 300;
+        }
+        
+        .single-card {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <h1>LUXE CARS</h1>
+    
+    <div class="nav-below">
+        <a href="index.html">Home</a>
+        <a href="model.html">Models</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    
+    <div class="description">
+        Experience luxury and performance.
+    </div>
+
+    <p style="color: #ecf0f1;
+    font-size: 1.4em; 
+    font-weight: 300;
+    font-style: italic; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7); 
+    text-align: center;
+    font-family: 'Times New Roman', serif">
+        Trusted Car Dealers Since 2000
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&h=600&fit=crop" alt="Luxury Sports Car" class="hero-image" id="heroImage">
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="changeHeroImage()" style="background: linear-gradient(135deg, #f39c12, #e67e22); color: white; padding: 12px 25px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; margin: 0 10px; transition: all 0.3s;">Change Car</button>
+        <button onclick="showWelcomeMessage()" style="background: linear-gradient(135deg, #34495e, #2c3e50); color: white; padding: 12px 25px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; margin: 0 10px; transition: all 0.3s;">Welcome Message</button>
+    </div>
+    
+    <div id="dynamicContent" style="text-align: center; margin-top: 20px; color: #ecf0f1; font-size: 1.2em;"></div>
+</div>
+
+<!-- Floating Action Buttons -->
+<button class="floating-btn theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+<button class="floating-btn scroll-top" onclick="scrollToTop()" title="Scroll to Top">↑</button>
+
+<!-- Loading Spinner -->
+<div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

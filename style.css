@@ -1,0 +1,239 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+header {
+    background-color: rgba(30, 60, 114, 0.95);
+    padding: 15px;
+    text-align: center;
+}
+
+header a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+header a:hover {
+    color: #ffd700;
+}
+
+.container {
+    padding: 20px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 60vh;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    margin: 30px 0;
+    background: rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.02);
+}
+
+.floating-btn {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle {
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    font-size: 24px;
+}
+
+.scroll-top {
+    bottom: 90px;
+    right: 20px;
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    color: white;
+    font-size: 20px;
+    display: none;
+}
+
+.dark-theme {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%) !important;
+    color: #ffffff !important;
+}
+
+.dark-theme header {
+    background-color: rgba(10, 10, 10, 0.95) !important;
+}
+
+.dark-theme header a {
+    color: #ffffff !important;
+}
+
+.dark-theme header a:hover {
+    color: #ffd700 !important;
+}
+
+.dark-theme .car-card {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a) !important;
+    color: #ffffff !important;
+}
+
+.dark-theme .car-title {
+    color: #ffd700 !important;
+}
+
+.dark-theme .car-description {
+    color: #cccccc !important;
+}
+
+.dark-theme .contact-info {
+    background: rgba(10, 10, 10, 0.8) !important;
+    color: #ffffff !important;
+}
+
+.dark-theme .contact-form {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a) !important;
+}
+
+.dark-theme .form-label {
+    color: #ffffff !important;
+}
+
+.dark-theme .pricing-table {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a) !important;
+}
+
+.dark-theme .pricing-table h3 {
+    color: #ffffff !important;
+}
+
+.dark-theme td {
+    color: #cccccc !important;
+}
+
+.dark-theme .service-card {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a) !important;
+}
+
+.dark-theme .service-title {
+    color: #ffd700 !important;
+}
+
+.dark-theme .service-description {
+    color: #cccccc !important;
+}
+
+.loading-spinner {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #f39c12;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    z-index: 1500;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.car-card {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.car-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.car-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.car-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.car-price {
+    font-size: 1.2em;
+    color: #e74c3c;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.car-description {
+    color: #666;
+    line-height: 1.5;
+}

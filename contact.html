@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        .contact-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-title {
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        
+        .contact-form {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #34495e, #9eaab5);
+            color: #ecf0f1;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 73, 94, 0.4);
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        }
+        
+        .contact-info {
+            background: rgba(30, 60, 114, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .info-icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .error {
+            color: #2c100df7;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .success {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <div class="contact-container">
+        <h2 class="contact-title">Book a Test Drive</h2>
+        
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+                    <div id="nameError" class="error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                    <div id="emailError" class="error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number" required>
+                    <div id="phoneError" class="error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Preferred Car Model</label>
+                    <select id="carModel" class="form-input" required>
+                        <option value="">Select a model</option>
+                        <option value="ferrari">Ferrari 488 GTB</option>
+                        <option value="bmw">BMW M5</option>
+                        <option value="porsche">Porsche 911 Turbo S</option>
+                        <option value="range-rover">Range Rover Sport</option>
+                        <option value="tesla">Tesla Model S Plaid</option>
+                        <option value="dodge">Dodge Challenger SRT</option>
+                    </select>
+                    <div id="modelError" class="error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea id="message" class="form-input form-textarea" placeholder="Tell us about your preferences or any questions..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">Book Test Drive</button>
+            </form>
+        </div>
+        
+        <div class="contact-info">
+            <div class="info-item">
+                <span class="info-icon">📍</span>
+                521/45, Race Course Road, Coimbatore, Tamil Nadu, IndiaS
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📞</span>
+                +91 98765 43210
+            </div>
+            <div class="info-item">
+                <span class="info-icon">✉️</span>
+                info@supercarshowroom.com
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🕰️</span>
+                Mon-Sat: 9AM-8PM | Sun: 10AM-6PM
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for success message -->
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Booking Confirmed!</h3>
+        <p>Thank you for your interest. We'll contact you soon to schedule your test drive.</p>
+    </div>
+</div>
+
+<!-- Floating Action Buttons -->
+<button class="floating-btn theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+<button class="floating-btn scroll-top" onclick="scrollToTop()" title="Scroll to Top">↑</button>
+
+<!-- Loading Spinner -->
+<div class="loading-spinner" id="loadingSpinner">
+    <div class="spinner"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

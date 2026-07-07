@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Models</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <h2>Available Models</h2>
+
+    <div class="car-grid">
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&h=200&fit=crop" alt="Ferrari 488 GTB" class="car-image">
+            <div class="car-title">Ferrari 488 GTB</div>
+            <div class="car-description">Twin-turbo V8 engine delivering 661 horsepower. 0-60 mph in 3.0 seconds.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=200&fit=crop" alt="BMW M5" class="car-image">
+            <div class="car-title">BMW M5</div>
+            <div class="car-description">4.4L twin-turbo V8 with 617 hp. All-wheel drive performance sedan.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=200&fit=crop" alt="Porsche 911" class="car-image">
+            <div class="car-title">Porsche 911 Turbo S</div>
+            <div class="car-description">3.8L twin-turbo flat-six engine. 640 hp with PDK transmission.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=400&h=200&fit=crop" alt="Range Rover Sport" class="car-image">
+            <div class="car-title">Range Rover Sport</div>
+            <div class="car-description">Supercharged V8 engine. Advanced terrain response system for any adventure.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400&h=200&fit=crop" alt="Tesla Model S" class="car-image">
+            <div class="car-title">Tesla Model S Plaid</div>
+            <div class="car-description">Tri-motor all-wheel drive. 1,020 hp with 405-mile range.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400&h=200&fit=crop" alt="Dodge Challenger" class="car-image">
+            <div class="car-title">Dodge Challenger SRT</div>
+            <div class="car-description">6.2L supercharged HEMI V8. 717 hp of pure American muscle power.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=200&fit=crop" alt="Lamborghini" class="car-image">
+            <div class="car-title">Lamborghini Huracán</div>
+            <div class="car-description">5.2L V10 naturally aspirated engine. 630 hp with all-wheel drive.</div>
+        </div>
+
+        <div class="car-card">
+            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=400&h=200&fit=crop" alt="Audi R8" class="car-image">
+            <div class="car-title">Audi R8 V10</div>
+            <div class="car-description">5.2L V10 engine producing 562 hp. Quattro all-wheel drive system.</div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Action Buttons -->
+<button class="floating-btn theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+<button class="floating-btn scroll-top" onclick="scrollToTop()" title="Scroll to Top">↑</button>
+
+<script src="script.js"></script>
+
+<script>
+// Interactive car card selection
+const carCards = document.querySelectorAll('.car-card');
+
+carCards.forEach(card => {
+    // Click event for car selection
+    card.addEventListener('click', function() {
+        // Remove previous selection
+        carCards.forEach(c => c.classList.remove('selected'));
+        
+        // Add selection to clicked card
+        this.classList.add('selected');
+        
+        // Get car name
+        const carName = this.querySelector('.car-title').textContent;
+        
+        // Show selection message
+        alert(`You selected: ${carName}\n\nWould you like to book a test drive? Visit our Contact page!`);
+    });
+    
+    // Mouseover event for dynamic content
+    card.addEventListener('mouseover', function() {
+        const carTitle = this.querySelector('.car-title').textContent;
+        const carDesc = this.querySelector('.car-description').textContent;
+        
+        // Create or update info display
+        let infoDisplay = document.getElementById('carInfo');
+        if (!infoDisplay) {
+            infoDisplay = document.createElement('div');
+            infoDisplay.id = 'carInfo';
+            infoDisplay.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(52, 73, 94, 0.9);
+                color: #ecf0f1;
+                padding: 15px;
+                border-radius: 10px;
+                max-width: 300px;
+                z-index: 1000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            `;
+            document.body.appendChild(infoDisplay);
+        }
+        
+        infoDisplay.innerHTML = `<strong>${carTitle}</strong><br><small>${carDesc}</small>`;
+        infoDisplay.style.display = 'block';
+    });
+    
+    // Mouseout event
+    card.addEventListener('mouseout', function() {
+        const infoDisplay = document.getElementById('carInfo');
+        if (infoDisplay) {
+            infoDisplay.style.display = 'none';
+        }
+    });
+});
+</script>
+
+</body>
+</html>
